@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIVE Countdown</title>
+<meta name="description" content="Finn Shapiro · LIVE. Something is coming.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Quicksand:wght@500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0708; --live:#ff2b4a; --tube:#ffd6dc; --fg:#f8f2f3; --muted:#c3abb0; --line:#3a2226;
+  --display:"Archivo Black","Arial Black",sans-serif; --neon:"Quicksand","Varela Round",sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --halo:0 0 6px var(--live),0 0 16px var(--live),0 0 34px var(--live);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px 16px;overflow-x:hidden;color:var(--fg);font-family:var(--mono);
+  background:
+    radial-gradient(ellipse 60% 46% at 50% 40%, rgba(255,32,56,.32), transparent 72%),
+    linear-gradient(to bottom, rgba(0,0,0,.2), rgba(0,0,0,.75)),
+    repeating-linear-gradient(90deg,#0f0204 0,#3d060d 2.2%,#6a0b16 3.6%,#4a0710 4.6%,#0f0204 7%),
+    var(--bg);
+}
+.card{width:min(760px,100%);text-align:center;background:rgba(14,7,9,.82);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,5vw,48px)}
+.meta{display:flex;justify-content:space-between;gap:12px;margin:0 0 22px;font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta .rec{display:inline-flex;align-items:center;gap:6px;color:var(--live)}
+.meta .rec::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--live);box-shadow:0 0 8px var(--live);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.plate{display:block;font:400 clamp(24px,5vw,38px)/1 var(--display);color:#fff;-webkit-text-stroke:.22em var(--live);paint-order:stroke fill;text-transform:uppercase}
+h1{margin:18px 0 6px;display:inline-flex;align-items:center;gap:.3em;font:500 clamp(64px,16vw,120px)/1 var(--neon);letter-spacing:.05em;color:var(--tube);padding:.12em .45em;border:3px solid var(--tube);border-radius:.3em;text-shadow:var(--halo);box-shadow:0 0 8px var(--live),0 0 24px var(--live),inset 0 0 14px rgba(255,43,74,.7);animation:neon 5s infinite}
+h1 i{width:.28em;height:.28em;border:3px solid var(--tube);border-radius:50%;box-shadow:var(--halo)}
+@keyframes neon{0%,92%,96%,100%{opacity:1}94%{opacity:.55}}
+.sub{margin:22px 0 26px;font-size:15px;color:var(--muted)}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,16px)}
+.unit{background:rgba(30,14,17,.9);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,4vw,24px) 4px clamp(12px,3vw,18px)}
+.unit b{display:block;font:500 clamp(36px,9vw,68px)/1 var(--neon);color:var(--tube);text-shadow:var(--halo);font-variant-numeric:tabular-nums}
+.unit span{display:block;margin-top:10px;font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lock{margin-top:28px;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1.5px dashed #5a343b;border-radius:10px;color:var(--muted);font:600 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.lock svg{width:18px;height:18px}
+.go{margin-top:28px;display:inline-block;padding:18px 34px;background:var(--live);color:#fff;text-decoration:none;border-radius:12px;font:400 clamp(22px,5vw,30px)/1 var(--display);letter-spacing:.04em;text-transform:uppercase;box-shadow:0 0 12px var(--live),0 0 30px rgba(255,43,74,.6);transition:transform .15s}
+.go:hover,.go:focus-visible{transform:translateY(-2px)}
+.go:focus-visible{outline:3px solid var(--tube);outline-offset:4px}
+.open .clock{opacity:.35}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <div class="meta"><span class="rec">Rec</span><span id="metaDate">Feb 28 · 12:00</span></div>
+  <span class="plate">Finn Shapiro</span>
+  <h1><i aria-hidden="true"></i>LIVE</h1>
+  <p class="sub" id="sub">Something is coming.</p>
+  <div class="clock" role="timer" aria-live="off">
+    <div class="unit"><b id="d">00</b><span>Days</span></div>
+    <div class="unit"><b id="h">00</b><span>Hours</span></div>
+    <div class="unit"><b id="m">00</b><span>Minutes</span></div>
+    <div class="unit"><b id="s">00</b><span>Seconds</span></div>
+  </div>
+  <div id="action">
+    <div class="lock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Locked until the countdown ends</div>
+  </div>
+</main>
+<script>
+// The countdown ends at noon Eastern Time on Sunday, February 28, 2027 (EST is UTC-5), then shows the Enter button.
+const OPENS_AT = new Date("2027-02-28T12:00:00-05:00").getTime();
+const DOOR = atob("aHR0cHM6Ly9xd2VydHktYWxseS5naXRodWIuaW8vbGl2ZS1odWIv");
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+const when = new Date(OPENS_AT).toLocaleString([], { weekday:"long", month:"long", day:"numeric", hour:"numeric", minute:"2-digit", timeZoneName:"short" });
+$("sub").textContent = `Something is coming. ${when}.`;
+$("metaDate").textContent = new Date(OPENS_AT).toLocaleString([], { month:"short", day:"numeric", hour:"numeric", minute:"2-digit" });
+
+let unlocked = false, timer;
+function tick(){
+  const left = Math.max(0, OPENS_AT - Date.now()), t = Math.floor(left / 1000);
+  $("d").textContent = pad(Math.floor(t / 86400));
+  $("h").textContent = pad(Math.floor(t / 3600) % 24);
+  $("m").textContent = pad(Math.floor(t / 60) % 60);
+  $("s").textContent = pad(t % 60);
+  if (left === 0 && !unlocked) unlock();
+}
+function unlock(){
+  unlocked = true; clearInterval(timer);
+  $("card").classList.add("open");
+  $("sub").textContent = "It's here.";
+  $("action").innerHTML = `<a class="go" href="${DOOR}">Enter ▶</a>`;
+  document.title = "LIVE · Open";
+}
+tick();
+if (!unlocked) timer = setInterval(tick, 250);
+</script>
+</body>
+</html>
